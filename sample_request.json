@@ -1,0 +1,123 @@
+{
+    "index": "teams_*",
+    "query": {
+        "size": 2000,
+        "query": {
+            "terms": {
+                "team_number_yearly": [
+                    "66728",
+                    "71366",
+                    "65388",
+                    "77435",
+                    "73973",
+                    "73119",
+                    "76469",
+                    "66569",
+                    "77058",
+                    "73026",
+                    "76631",
+                    "6851",
+                    "71841",
+                    "75523",
+                    "76508",
+                    "75920"
+                ]
+            }
+        },
+        "highlight": {
+            "fields": {
+                "title^2": {
+                    "fragment_size": 150,
+                    "number_of_fragments": 3
+                },
+                "metaDescription": {
+                    "fragment_size": 150,
+                    "number_of_fragments": 3
+                },
+                "bodyText": {
+                    "fragment_size": 150,
+                    "number_of_fragments": 3
+                },
+                "event_name^2": {
+                    "fragment_size": 150,
+                    "number_of_fragments": 3
+                },
+                "event_description": {
+                    "fragment_size": 150,
+                    "number_of_fragments": 3
+                },
+                "team_nickname^2": {
+                    "fragment_size": 150,
+                    "number_of_fragments": 3
+                },
+                "team_name^2": {
+                    "fragment_size": 150,
+                    "number_of_fragments": 3
+                },
+                "team_number_yearly^2": {
+                    "fragment_size": 150,
+                    "number_of_fragments": 3
+                },
+                "team_city^2": {
+                    "fragment_size": 150,
+                    "number_of_fragments": 3
+                },
+                "team_stateprov^2": {
+                    "fragment_size": 150,
+                    "number_of_fragments": 3
+                },
+                "ff_team_public_email": {
+                    "fragment_size": 150,
+                    "number_of_fragments": 3
+                },
+                "site_page_name^2": {
+                    "fragment_size": 150,
+                    "number_of_fragments": 3
+                },
+                "site_page_description": {
+                    "fragment_size": 150,
+                    "number_of_fragments": 3
+                },
+                "htmlTitle^2": {
+                    "fragment_size": 150,
+                    "number_of_fragments": 3
+                },
+                "Title^2": {
+                    "fragment_size": 150,
+                    "number_of_fragments": 3
+                },
+                "Summary": {
+                    "fragment_size": 150,
+                    "number_of_fragments": 3
+                },
+                "Answer__c": {
+                    "fragment_size": 150,
+                    "number_of_fragments": 3
+                },
+                "summary": {
+                    "fragment_size": 150,
+                    "number_of_fragments": 3
+                },
+                "bodyHtml": {
+                    "fragment_size": 150,
+                    "number_of_fragments": 3
+                },
+                "author": {
+                    "fragment_size": 150,
+                    "number_of_fragments": 3
+                },
+                "team_name_calc^2": {
+                    "fragment_size": 150,
+                    "number_of_fragments": 3
+                }
+            },
+            "pre_tags": [
+                "<mark style=\"background-color: yellow; padding: 2px;\">"
+            ],
+            "post_tags": [
+                "</mark>"
+            ],
+            "require_field_match": false
+        }
+    }
+}
