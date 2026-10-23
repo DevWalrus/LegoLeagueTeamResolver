@@ -1,6 +1,7 @@
 import argparse
 import csv
 import json
+import re
 from pathlib import Path
 from urllib.request import Request, urlopen
 
@@ -14,6 +15,21 @@ def get_team_name(team):
         or team.get("team_name", "").strip()
         or team.get("team_name_calc", "").strip()
     )
+
+
+def contains_team_number(team_name, team_number):
+    if not team_number:
+        return False
+    pattern = rf"(?<!\d){re.escape(team_number)}(?!\d)"
+    return re.search(pattern, team_name) is not None
+
+
+def remove_team_number(team_name, team_number):
+    if not team_number:
+        return team_name
+    pattern = rf"(?<!\d){re.escape(team_number)}(?!\d)"
+    cleaned_name = re.sub(pattern, "", team_name)
+    return re.sub(r"\s+", " ", cleaned_name).strip()
 
 
 def main():
@@ -82,6 +98,16 @@ def main():
         if team_name:
             row["Team Name"] = team_name
             matched += 1
+
+    for row in rows:
+        team_number = row["Team Number"].strip()
+        team_name = row["Team Name"].strip()
+        if team_name and contains_team_number(team_name, team_number):
+            remove_number = input(
+                f"Remove team number {team_number} from '{team_name}'? [y/N] "
+            ).strip().lower()
+            if remove_number == "y":
+                row["Team Name"] = remove_team_number(team_name, team_number)
 
     rows.sort(key=lambda row: int(row["Team Number"].strip()))
     for pit_number, row in enumerate(rows, start=1):
